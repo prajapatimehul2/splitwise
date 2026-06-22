@@ -1,0 +1,29 @@
+name: Deploy to EC2
+
+# Manual trigger for now. Once the EC2 host + secrets exist you can switch this
+# to run automatically after CI on main:
+#   on:
+#     workflow_run:
+#       workflows: [CI]
+#       types: [completed]
+#       branches: [main]
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /var/www/splitwise-lite
+            git pull origin main
+            npm ci
+            npx prisma migrate deploy
+            npm run build
+            pm2 reload splitwise

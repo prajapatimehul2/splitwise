@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f7f6f3; /* Notion off-white page */
+  --surface: #ffffff;
+  --line: #eae9e5;
+  --ink: #37352f;
+  --muted: #787774;
+  --accent: #2e7d6f; /* calm teal */
+  --accent-fg: #ffffff;
+  --positive: #1f9d55;
+  --negative: #d1453b;
+}
+
+.dark {
+  --canvas: #191919;
+  --surface: #202020;
+  --line: #2f2f2f;
+  --ink: #e9e8e4;
+  --muted: #9b9a96;
+  --accent: #4fb3a3;
+  --accent-fg: #10231f;
+  --positive: #4cc38a;
+  --negative: #e5675b;
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
